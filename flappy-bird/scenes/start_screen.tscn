@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cx8w8kibx57l3"]
+
+[ext_resource type="Script" uid="uid://ck5f8ywq5hc3c" path="res://scripts/start_screen.gd" id="1_start"]
+[ext_resource type="Texture2D" uid="uid://d3im3hweeed2e" path="res://assets/Transparent PNG/flying/frame-1.png" id="2_bird"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+font_size = 64
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_result"]
+font_size = 40
+outline_size = 10
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_hint"]
+font_size = 22
+font_color = Color(1, 1, 1, 0.85)
+
+[node name="StartScreen" type="Control" unique_id=1310492876]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_start")
+
+[node name="Background" type="ColorRect" parent="." unique_id=884120375]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.011764706, 0.7372549, 1, 1)
+
+[node name="VBox" type="VBoxContainer" parent="." unique_id=1764302159]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -400.0
+offset_top = -280.0
+offset_right = 400.0
+offset_bottom = 280.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Title" type="Label" parent="VBox" unique_id=1022384716]
+layout_mode = 2
+text = "GARRETT'S FLAPPY BIRD"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+
+[node name="BirdPicture" type="TextureRect" parent="VBox" unique_id=655172093]
+custom_minimum_size = Vector2(0, 120)
+layout_mode = 2
+texture = ExtResource("2_bird")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultLabel" type="Label" parent="VBox" unique_id=1938475012]
+unique_name_in_owner = true
+layout_mode = 2
+text = "GAME OVER"
+label_settings = SubResource("LabelSettings_result")
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="VBox" unique_id=471029384]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(260, 80)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 40
+text = "Start"
+
+[node name="Hint" type="Label" parent="VBox" unique_id=1298374655]
+layout_mode = 2
+text = "Space or click to flap"
+label_settings = SubResource("LabelSettings_hint")
+horizontal_alignment = 1

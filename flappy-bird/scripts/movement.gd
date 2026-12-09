@@ -1,8 +1,9 @@
 extends CharacterBody2D
 
+signal died
+
 @onready var animated_sprite = $AnimatedSprite2D
 
-var speed = 100
 var flap_distance = -250
 var gravity = 600
 var alive = true
@@ -15,11 +16,13 @@ func _ready():
 func _physics_process(delta):
 	if alive:
 		velocity.y += gravity * delta
-		velocity.x = speed
+		# the bird stays in place left/right; the pipes move toward it instead
+		velocity.x = 0
 
 		if Input.is_action_just_pressed("Spacebar"):
 			velocity.y = flap_distance
 	else:
+		# dead: just fall
 		velocity.x = 0
 		velocity.y += 500 * delta
 
@@ -27,29 +30,27 @@ func _physics_process(delta):
 	check_bottom()
 	check_top()
 
-func _process(_delta):
-	check_restart()
-
+# called by a pipe when the bird touches it
 func hit_obstacle():
 	if alive:
-		alive = false
 		velocity = Vector2.ZERO
-		animated_sprite.play("hit")
+		die()
 
 func check_bottom():
 	if position.y >= bottom:
 		position.y = bottom
 		velocity = Vector2.ZERO
-		alive = false
 		set_physics_process(false)
-		animated_sprite.play("hit")
+		die()
 
 func check_top():
 	if position.y <= top:
 		position.y = top
 		velocity.y = 0
 
-func check_restart():
-	if not alive:
-		if Input.is_action_just_pressed("Spacebar"):
-			get_tree().reload_current_scene()
+# stop flying, play the hit animation and tell the main scene (only once)
+func die():
+	animated_sprite.play("hit")
+	if alive:
+		alive = false
+		died.emit()

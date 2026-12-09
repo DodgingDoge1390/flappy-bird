@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bvpnynt0wo3dj"]
+
+[ext_resource type="PackedScene" uid="uid://c7gg0l3xs2260" path="res://scenes/bird.tscn" id="2_sugp2"]
+[ext_resource type="Script" path="res://scripts/main.gd" id="3_main"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_score"]
+font_size = 72
+outline_size = 14
+outline_color = Color(0, 0, 0, 1)
+
+[node name="Main" type="Node2D" unique_id=1697152166]
+script = ExtResource("3_main")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=445344945]
+offset_top = -661.0
+offset_right = 2308.0
+offset_bottom = 654.0
+color = Color(0.011764706, 0.7372549, 1, 1)
+
+[node name="Pipes" type="Node2D" parent="." unique_id=1203948571]
+
+[node name="Bird" parent="." unique_id=1736456831 instance=ExtResource("2_sugp2")]
+position = Vector2(400, 0)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=421688995]
+offset = Vector2(1150, 0)
+zoom = Vector2(0.5, 0.5)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1580234711]
+one_shot = true
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=902341877]
+
+[node name="ScoreLabel" type="Label" parent="HUD" unique_id=1450927364]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 20.0
+offset_right = 200.0
+offset_bottom = 120.0
+grow_horizontal = 2
+text = "0"
+label_settings = SubResource("LabelSettings_score")
+horizontal_alignment = 1

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3im3hweeed2e"
-path="res://.godot/imported/frame-1.png-07111b06ad381a5c3e2f23663cd98484.ctex"
+uid="uid://b0cvm71cp8pbn"
+path="res://.godot/imported/frame-3.png-1406208fafc942b2ddde31e3e14b602f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://free flappy chicken/Transparent PNG/flying/frame-1.png"
-dest_files=["res://.godot/imported/frame-1.png-07111b06ad381a5c3e2f23663cd98484.ctex"]
+source_file="res://assets/Transparent PNG/flying/frame-3.png"
+dest_files=["res://.godot/imported/frame-3.png-1406208fafc942b2ddde31e3e14b602f.ctex"]
 
 [params]
 

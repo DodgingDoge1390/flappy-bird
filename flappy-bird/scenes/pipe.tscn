@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cq00io33eakq0"]
 
-[ext_resource type="Script" uid="uid://qmcd7i1q3cct" path="res://collision.gd" id="1_78010"]
-[ext_resource type="Texture2D" uid="uid://dc4kv2uch4e35" path="res://d72aeb8f-235f-43e2-be3d-b251c4ba3693.png" id="1_bepn3"]
+[ext_resource type="Script" uid="uid://qmcd7i1q3cct" path="res://scripts/collision.gd" id="1_78010"]
+[ext_resource type="Texture2D" uid="uid://dc4kv2uch4e35" path="res://assets/d72aeb8f-235f-43e2-be3d-b251c4ba3693.png" id="1_bepn3"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_s5owy"]
 radius = 57.0
