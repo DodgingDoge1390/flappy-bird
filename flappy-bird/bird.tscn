@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://c7gg0l3xs2260"]
+
+[ext_resource type="Script" uid="uid://bjsan8jjhjljh" path="res://movement.gd" id="1_yr30m"]
+[ext_resource type="Texture2D" uid="uid://d3im3hweeed2e" path="res://free flappy chicken/Transparent PNG/flying/frame-1.png" id="2_2o5yp"]
+[ext_resource type="Texture2D" uid="uid://b4aur2avx45is" path="res://free flappy chicken/Transparent PNG/flying/frame-2.png" id="3_k3v35"]
+[ext_resource type="Texture2D" uid="uid://b0cvm71cp8pbn" path="res://free flappy chicken/Transparent PNG/flying/frame-3.png" id="4_6nk3w"]
+[ext_resource type="Texture2D" uid="uid://b8hssg1qndvms" path="res://free flappy chicken/Transparent PNG/flying/frame-4.png" id="5_w265n"]
+[ext_resource type="Texture2D" uid="uid://d3c1xbj65erv5" path="res://free flappy chicken/Transparent PNG/got hit/frame-1.png" id="6_l2t0q"]
+[ext_resource type="Texture2D" uid="uid://bmvpw7ldob4t2" path="res://free flappy chicken/Transparent PNG/got hit/frame-2.png" id="7_vab2h"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_echxb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_2o5yp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_k3v35")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_6nk3w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_w265n")
+}],
+"loop": 1,
+"name": &"fly",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_l2t0q")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_vab2h")
+}],
+"loop": 1,
+"name": &"hit",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ypqmy"]
+radius = 24.0
+height = 48.0
+
+[node name="Bird" type="CharacterBody2D" unique_id=1736456831]
+script = ExtResource("1_yr30m")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1635826382]
+scale = Vector2(0.054545455, 0.06307601)
+sprite_frames = SubResource("SpriteFrames_echxb")
+animation = &"fly"
+frame_progress = 0.007011647
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=251374783]
+position = Vector2(4, 2)
+shape = SubResource("CapsuleShape2D_ypqmy")
